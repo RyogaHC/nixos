@@ -1,0 +1,7 @@
+#!/usr/bin/env perl
+
+# LuaLaTeXをコンパイラとして使う
+$pdflatex = 'lualatex';
+
+# PDFファイルを直接出力するモードを有効にする
+$pdf_mode = 1;
