@@ -13,8 +13,8 @@ input {
             // For more information, see xkeyboard-config(7).
 
             // For example:
-            // layout "us,ru"
-            // options "compose:ralt,ctrl:nocaps"
+            layout "us"
+            options "caps:ctrl_modifier"
 
             // For switching layouts, it's better to use a niri release bind
             // rather than an xkb option. Search below for switch-layout.

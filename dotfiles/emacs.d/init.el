@@ -181,6 +181,18 @@
 (use-package lsp-mode)
 (use-package dash)
 (use-package magit-section)
+(use-package nixfmt)
+
+(use-package lsp-nix
+  :ensure lsp-mode
+  :after (lsp-mode)
+  :demand t
+  :custom
+  (lsp-nix-nil-formatter ["nixfmt"]))
+
+(use-package nix-mode
+  :hook (nix-mode . lsp-deferred)
+  :ensure t)
 
 (use-package lean4-mode
   :commands lean4-mode
