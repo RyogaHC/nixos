@@ -10,6 +10,12 @@ in {
       wallpaper = "${config.home.homeDirectory}/wallpaper";
     };
 
+    input.keyboard = {
+      options = [
+        "ctrl:swapcaps"
+      ];
+    };
+
     configFile."plasma-localerc" = {
       Formats = {
         LANG = "ja_JP.UTF-8";
@@ -34,11 +40,19 @@ in {
     elan
   ];
 
+  services.syncthing.enable = true;
+
   programs = {
     zsh.enable = true;
     zsh.oh-my-zsh.enable = true;
     emacs.enable = true;
-    git.enable = true;
+    git = {
+      enable = true;
+      settings = {
+        user.name = "RyogaHC";
+        credential.helper = "store";
+      };
+    };
   };
 
   i18n.inputMethod = {
