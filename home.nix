@@ -48,9 +48,12 @@ in {
     emacs.enable = true;
     git = {
       enable = true;
+    };
+    gh = {
+      enable = true;
+      gitCredentialHelper.enable = true;
       settings = {
-        user.name = "RyogaHC";
-        credential.helper = "store";
+        git_protocol = "https";
       };
     };
   };
