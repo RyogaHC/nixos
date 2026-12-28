@@ -35,7 +35,6 @@ in {
   };
 
   home.packages = with pkgs; [
-    mpv
     gcc
     fzf
     wl-clipboard
@@ -48,8 +47,6 @@ in {
     zsh-vi-mode
     zsh-syntax-highlighting
     # kdePackages.karousel
-    xournalpp
-    opencode-desktop
   ];
 
   services.syncthing.enable = true;

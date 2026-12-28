@@ -1,13 +1,7 @@
 { config, pkgs, ... }:
 {
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
 
   nixpkgs.config.allowUnfree = true;
-
-  networking.networkmanager.enable = true;
-  systemd.defaultUnit = "graphical.target";
-
   time.timeZone = "Asia/Tokyo";
 
   # Select internationalisation properties.
@@ -47,6 +41,7 @@
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   environment.systemPackages = with pkgs; [
+    mpv
     vim
     curl
     firefox
@@ -54,7 +49,6 @@
   ];
 
   programs.zsh.enable = true;
-  programs.kdeconnect.enable = true;
   programs.nh = {
     enable = true;
     clean.enable = true;
@@ -86,16 +80,10 @@
   };
 
   services = {
-    openssh.enable = true;
-    # displayManager.gdm.enable = true;
-    displayManager.plasma-login-manager.enable = true;
-    tailscale = {
-      enable = true;
-      extraSetFlags = [
-        "--ssh"
-      ];
-    };
+    xserver.enable = true;
     desktopManager.plasma6.enable = true;
+    displayManager.enable = true;
+    displayManager.plasma-login-manager.enable = true;
   };
 
   system.stateVersion = "26.11";
