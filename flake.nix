@@ -50,6 +50,7 @@
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];
             home-manager.users."ryoga" = ./home.nix;
+            home-manager.users."ryoga-sub" = ./home.nix;
           }
         ];
       };

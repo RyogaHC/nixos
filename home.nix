@@ -16,12 +16,20 @@ in {
       ];
     };
 
-    configFile."plasma-localerc" = {
-      Formats = {
-        LANG = "ja_JP.UTF-8";
+    configFile = {
+      "plasma-localerc" = {
+        Formats = {
+          LANG = "ja_JP.UTF-8";
+        };
+        Translations = {
+          LANGUAGE = "ja:en_US";
+        };
       };
-      Translations = {
-        LANGUAGE = "ja:en_US";
+      "kwinrc".Wayland = {
+        "InputMethod" = {
+          value = "/run/current-system/sw/share/applications/org.fcitx.Fcitx5.desktop";
+          shellExpand = true;
+        };
       };
     };
   };
@@ -30,7 +38,6 @@ in {
     mpv
     gcc
     fzf
-    skkDictionaries.l
     wl-clipboard
     deno
     python3
@@ -58,28 +65,6 @@ in {
     };
   };
 
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-    fcitx5 = {
-      addons = with pkgs; [
-        fcitx5-gtk
-        fcitx5-skk
-      ];
-      settings.inputMethod = {
-        GroupOrder."0" = "Default";
-        "Groups/0" = {
-          Name = "Default";
-          "Default Layout" = "us";
-          DefaultIM = "skk";
-        };
-        "Groups/0/Items/0".Name = "keyboard-us";
-        "Groups/0/Items/1".Name = "skk";
-      };
-      waylandFrontend = true;
-    };
-  };
-
   home.file = {
     "wallpaper".source = link "wallpaper";
     ".latexmkrc".source = link "latexmkrc";
@@ -90,6 +75,19 @@ in {
   xdg.configFile = {
     "nvim".source = link "config/nvim";
     "niri".source = link "config/niri";
+  };
+
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+    desktop = "${config.home.homeDirectory}/Desktop";
+    documents = "${config.home.homeDirectory}/Documents";
+    download = "${config.home.homeDirectory}/Downloads";
+    music = "${config.home.homeDirectory}/Music";
+    pictures = "${config.home.homeDirectory}/Pictures";
+    publicShare = "${config.home.homeDirectory}/Public";
+    templates = "${config.home.homeDirectory}/Templates";
+    videos = "${config.home.homeDirectory}/Videos";
   };
 
   home.stateVersion = "26.11";
