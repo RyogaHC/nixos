@@ -47,6 +47,9 @@ in {
     elan
     zsh-vi-mode
     zsh-syntax-highlighting
+    # kdePackages.karousel
+    xournalpp
+    opencode-desktop
   ];
 
   services.syncthing.enable = true;
@@ -93,6 +96,7 @@ in {
     ".latexmkrc".source = link "latexmkrc";
     "snippets".source = link "snippets";
     ".emacs.d/init.el".source = link "emacs.d/init.el";
+    # ".local/share/kwin/scripts/karousel".source = builtins.toPath "${pkgs.kdePackages.karousel}/share/kwin/scripts/karousel";
   };
 
   xdg.configFile = {

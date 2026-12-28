@@ -138,4 +138,10 @@ sudo nixos-rebuild switch --flake .#<hostname>
 reboot
 ```
 
++ Change the path of flake dir:
+```bash
+sudo rm -rf /etc/nixos
+sudo ln -s ~/nixos /etc/nixos
+```
+
 

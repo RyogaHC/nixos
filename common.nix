@@ -55,6 +55,11 @@
 
   programs.zsh.enable = true;
   programs.kdeconnect.enable = true;
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+    flake = "/etc/nixos";
+  };
 
   i18n.inputMethod = {
     enable = true;
