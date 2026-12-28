@@ -45,13 +45,36 @@ in {
     gh
     nil
     elan
+    zsh-vi-mode
+    zsh-syntax-highlighting
   ];
 
   services.syncthing.enable = true;
 
   programs = {
-    zsh.enable = true;
-    zsh.oh-my-zsh.enable = true;
+    starship = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+    fzf = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+    zoxide = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+    zsh = {
+      enable = true;
+      oh-my-zsh = {
+        enable = true;
+        plugins = [
+          "git"
+          "vi-mode"
+          "zsh-syntax-highlighting"
+        ];
+      };
+    };
     emacs.enable = true;
     git = {
       enable = true;
