@@ -8,10 +8,17 @@
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
-  services.ollama = {
-      enable = true;
-      package = pkgs.ollama-cuda;
-    };
+  services = {
+      ollama = {
+        enable = true;
+        package = pkgs.ollama-cuda;
+      };
+      llama-cpp = {
+        enable = true;
+        package = pkgs.llama-cpp-cuda;
+      };
+  };
+
 
   nixpkgs.config.allowUnfreePackages = [
     "nvidia-x11"
