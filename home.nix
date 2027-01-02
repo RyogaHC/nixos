@@ -41,6 +41,7 @@ in {
     deno
     python3
     tree-sitter
+    git
     gh
     nil
     elan
@@ -50,6 +51,7 @@ in {
   ];
 
   services.syncthing.enable = true;
+  i18n.inputMethod.fcitx5.systemd.enable = true;
 
   programs = {
     starship = {
@@ -76,9 +78,6 @@ in {
       };
     };
     emacs.enable = true;
-    git = {
-      enable = true;
-    };
     gh = {
       enable = true;
       gitCredentialHelper.enable = true;

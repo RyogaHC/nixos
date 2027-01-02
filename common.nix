@@ -1,6 +1,5 @@
 { config, pkgs, ... }:
 {
-
   nixpkgs.config.allowUnfree = true;
   time.timeZone = "Asia/Tokyo";
 
@@ -54,6 +53,11 @@
     clean.enable = true;
     flake = "/etc/nixos";
   };
+  programs.steam.enable = true;
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 
   i18n.inputMethod = {
     enable = true;
@@ -81,9 +85,10 @@
 
   services = {
     xserver.enable = true;
-    desktopManager.plasma6.enable = true;
+    # desktopManager.plasma6.enable = true;
     displayManager.enable = true;
-    displayManager.plasma-login-manager.enable = true;
+    displayManager.cosmic-greeter.enable = true;
+    desktopManager.cosmic.enable = true;
   };
 
   system.stateVersion = "26.11";
