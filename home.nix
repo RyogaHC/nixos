@@ -42,11 +42,14 @@ in {
     python3
     tree-sitter
     git
-    gh
+<<<<<<< HEAD
+=======
+>>>>>>> a2ac29f (a)
     nil
     elan
     zsh-vi-mode
     zsh-syntax-highlighting
+    uv
     # kdePackages.karousel
   ];
 

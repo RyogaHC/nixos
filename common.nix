@@ -39,7 +39,14 @@
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
+  environment = {
+    sessionVariables = {
+      LD_LIBRARY_PATH = "${pkgs.stdenv.cc.cc.lib}/lib";
+    };
+  };
+
   environment.systemPackages = with pkgs; [
+    stdenv
     mpv
     vim
     curl
@@ -47,6 +54,12 @@
     luakit
   ];
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+    ];
+  };
   programs.zsh.enable = true;
   programs.nh = {
     enable = true;

@@ -10,6 +10,7 @@
   environment.systemPackages = with pkgs; [
     xournalpp
     opencode-desktop
+    musescore
   ];
 
 
