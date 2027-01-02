@@ -98,6 +98,7 @@
 
   services = {
     xserver.enable = true;
+    dbus.enable = true;
     # desktopManager.plasma6.enable = true;
     displayManager.enable = true;
     displayManager.cosmic-greeter.enable = true;
