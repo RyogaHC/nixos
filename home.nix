@@ -42,6 +42,7 @@ in {
     python3
     tree-sitter
     git
+    gh
     nil
     elan
     zsh-vi-mode
@@ -78,13 +79,13 @@ in {
       };
     };
     emacs.enable = true;
-    gh = {
-      enable = true;
-      gitCredentialHelper.enable = true;
-      settings = {
-        git_protocol = "https";
-      };
-    };
+   # gh = {
+   #   enable = true;
+   #   gitCredentialHelper.enable = true;
+   #   settings = {
+   #     git_protocol = "https";
+   #   };
+   # };
   };
 
   home.file = {
