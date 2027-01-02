@@ -12,11 +12,20 @@
       ollama = {
         enable = true;
         package = pkgs.ollama-cuda;
+        host = "0.0.0.0";
+        environmentVariables = {
+          OLLAMA_CONTEXT_LENGTH = "256000";
+        };
       };
-      llama-cpp = {
-        enable = true;
-        package = pkgs.llama-cpp-cuda;
-      };
+      # llama-cpp = {
+      #   enable = true;
+      #   package = pkgs.llama-cpp-cuda;
+      #   settings = {
+      #     hf-repo = "unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-IQ4_XS";
+      #     flash-attn "on";
+      #     fit = "on";
+      #   };
+      # };
   };
 
 
