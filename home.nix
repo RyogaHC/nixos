@@ -42,9 +42,6 @@ in {
     python3
     tree-sitter
     git
-<<<<<<< HEAD
-=======
->>>>>>> a2ac29f (a)
     nil
     elan
     zsh-vi-mode
